@@ -30,5 +30,14 @@
 "repoName": "dynamic-webs",
 "manifest": "https://github.com/SamF111/dynamic-webs/releases/latest/download/module.json",
 "status": "stable"
+},
+{
+"id": "ambient-critters",
+"name": "Ambient Critters",
+"repo": "https://github.com/SamF111/ambient-critters",
+"repoName": "ambient-critters",
+"manifest": "https://github.com/SamF111/ambient-critters/releases/latest/download/module.json",
+"zipAssetName": "ambient-critters.zip",
+"status": "stable"
 }
 ]

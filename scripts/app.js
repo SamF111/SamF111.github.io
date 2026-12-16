@@ -95,10 +95,14 @@ function renderModuleCard(moduleEntry, release, manifest) {
   const repoUrl = moduleEntry.repo || "";
   const manifestUrl = moduleEntry.manifest || "";
   const releaseUrl = release.html_url || `${repoUrl}/releases/latest`;
-  const zipAsset = findZipAsset(release.assets || []);
-  const latestVersionDownloads = countZipDownloads(release.assets || []);
+  const assets = release.assets || [];
+  const preferredZip = moduleEntry.zipAssetName
+    ? assets.find((asset) => asset.name === moduleEntry.zipAssetName)
+    : null;
+  const zipAsset = findZipAsset(assets);
+  const latestVersionDownloads = countZipDownloads(assets);
   const publishedDate = formatDate(release.published_at);
-  const downloadUrl = manifest.download || zipAsset?.browser_download_url || releaseUrl;
+  const downloadUrl = preferredZip?.browser_download_url || manifest.download || zipAsset?.browser_download_url || releaseUrl;
 
   const card = document.createElement("article");
   card.className = "module-card";
